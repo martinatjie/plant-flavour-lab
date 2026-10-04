@@ -1,5 +1,6 @@
 import type {
   Confidence,
+  FlavourAxis,
   FlavourScores,
   PartCategory,
   PlantPartEntry,
@@ -22,6 +23,7 @@ export function makeEntry(opts: {
   uncommon?: boolean;
   saAvailability: SaAvailability;
   monkeyNote?: string;
+  monkeyAxes?: FlavourAxis[];
   raw: Partial<FlavourScores> & Pick<FlavourScores, "bitter">;
   processes: ProcMap;
   sources?: string[];
@@ -37,6 +39,7 @@ export function makeEntry(opts: {
     uncommon: opts.uncommon,
     saAvailability: opts.saAvailability,
     monkeyNote: opts.monkeyNote,
+    monkeyAxes: opts.monkeyAxes,
     rawBaseline: { summary: summarise(rawScores), scores: rawScores },
     processes: opts.processes,
     sources: opts.sources,

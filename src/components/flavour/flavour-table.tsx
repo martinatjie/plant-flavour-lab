@@ -1,9 +1,9 @@
 "use client";
 
 import { PROCESS_COLUMNS, SAFETY_LABELS } from "@/lib/flavour/constants";
-import { directionClass } from "@/lib/flavour/helpers";
+import { directionClass, resolveTasteChanges } from "@/lib/flavour/helpers";
 import type { PersonalNote, PlantPartEntry, ProcessKey } from "@/lib/flavour/types";
-import { ScoreChips } from "./score-chips";
+import { ScoreChips, TasteChangeChips } from "./score-chips";
 import { Badge } from "@/components/ui/badge";
 
 function SafetyBadge({ entry }: { entry: PlantPartEntry }) {
@@ -40,7 +40,10 @@ function ProcessCell({
     return (
       <div className={`min-w-[14rem] max-w-[18rem] cell-base -m-[0.65rem] p-[0.65rem]`}>
         <p className="font-medium leading-snug mb-1.5">{entry.rawBaseline.summary}</p>
-        <ScoreChips scores={entry.rawBaseline.scores} />
+        <ScoreChips
+          scores={entry.rawBaseline.scores}
+          monkeyAxes={entry.monkeyAxes}
+        />
         {entry.monkeyNote ? (
           <p className="mt-2 text-[0.7rem] font-semibold text-[var(--lab-citrus)]">
             {entry.monkeyNote}
@@ -56,6 +59,7 @@ function ProcessCell({
   }
 
   const cls = directionClass(effect.direction);
+  const tasteChanges = resolveTasteChanges(effect, processKey);
   return (
     <div className={`${cls} -m-[0.65rem] p-[0.65rem] min-w-[13rem] max-w-[17rem]`}>
       {!effect.relevant ? (
@@ -63,6 +67,7 @@ function ProcessCell({
       ) : (
         <>
           <p className="font-medium leading-snug">{effect.experience}</p>
+          <TasteChangeChips changes={tasteChanges} />
           <p className="mt-1 text-[0.72rem] leading-snug text-foreground/80">
             <span className="font-semibold">Why: </span>
             {effect.why}

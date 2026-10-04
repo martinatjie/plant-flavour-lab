@@ -38,16 +38,22 @@ export type ProcessKey =
   | "fermented"
   | "sugarSalt";
 
-export type FlavourScores = {
-  bitter: number;
-  sweet: number;
-  sour: number;
-  salty: number;
-  umami: number;
-  astringent: number;
-  pungent: number;
-  green: number;
-};
+export type FlavourAxis =
+  | "bitter"
+  | "sweet"
+  | "sour"
+  | "salty"
+  | "umami"
+  | "astringent"
+  | "pungent"
+  | "green";
+
+export type FlavourScores = Record<FlavourAxis, number>;
+
+/** Relative taste shift vs the raw baseline: -2 strong down … +2 strong up */
+export type TasteDelta = -2 | -1 | 1 | 2;
+
+export type TasteChanges = Partial<Record<FlavourAxis, TasteDelta>>;
 
 export type ProcessDirection =
   | "baseline"
@@ -65,6 +71,8 @@ export type ProcessEffect = {
   direction: ProcessDirection;
   confidence: Confidence;
   relevant: boolean;
+  /** Explicit taste shifts; if omitted, inferred from the experience text when possible */
+  tasteChanges?: TasteChanges;
 };
 
 export type PlantPartEntry = {
@@ -77,6 +85,8 @@ export type PlantPartEntry = {
   uncommon?: boolean;
   saAvailability: SaAvailability;
   monkeyNote?: string;
+  /** Axes for which this raw part is the comparative monkey (= 5/10) */
+  monkeyAxes?: FlavourAxis[];
   rawBaseline: {
     summary: string;
     scores: FlavourScores;

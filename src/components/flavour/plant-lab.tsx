@@ -3,12 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   BRAND,
-  MONKEY,
+  MONKEYS,
   PART_SECTIONS,
 } from "@/lib/flavour/constants";
 import { ALL_ENTRIES, entriesByCategory, searchEntries } from "@/lib/flavour/data";
 import type { PartCategory, PersonalNote, PlantPartEntry } from "@/lib/flavour/types";
-import { ColourLegend, ProcessLegend } from "./score-chips";
+import { ColourLegend, MonkeyLegend, ProcessLegend } from "./score-chips";
 import { FlavourTable } from "./flavour-table";
 import { NoteEditor } from "./note-editor";
 import { Button } from "@/components/ui/button";
@@ -73,27 +73,32 @@ export function PlantLab() {
 
   return (
     <div className="relative mx-auto max-w-[1400px] px-4 pb-20 pt-6 sm:px-6 lg:px-8">
-      <header className="relative overflow-hidden rounded-2xl border border-border/80 bg-[linear-gradient(135deg,rgba(47,93,58,0.92),rgba(36,70,48,0.88)),url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] px-5 py-10 text-[var(--primary-foreground)] shadow-sm sm:px-10 sm:py-14">
-        <div className="hero-glow pointer-events-none absolute -right-10 top-0 h-56 w-56 rounded-full bg-[rgba(201,120,42,0.35)] blur-3xl" />
+      <header className="lab-hero relative overflow-hidden rounded-2xl px-5 py-10 shadow-sm sm:px-10 sm:py-14">
+        <div className="hero-glow pointer-events-none absolute -right-10 top-0 h-56 w-56 rounded-full bg-[rgba(201,120,42,0.45)] blur-3xl" />
         <div className="relative max-w-3xl">
-          <p className="animate-rise font-heading text-4xl font-semibold tracking-tight sm:text-6xl">
+          <p className="animate-rise font-heading text-4xl font-semibold tracking-tight text-white sm:text-6xl">
             {BRAND}
           </p>
-          <h1 className="animate-rise-delay mt-4 max-w-2xl font-heading text-2xl font-medium leading-snug text-[#f3f7ee] sm:text-3xl">
+          <h1 className="animate-rise-delay mt-4 max-w-2xl font-heading text-2xl font-medium leading-snug text-white sm:text-3xl">
             A living experimenter&apos;s table for how plants change when you crush, dry, roast, steep, or extract them.
           </h1>
-          <p className="animate-rise-delay-2 mt-4 max-w-xl text-sm leading-relaxed text-[#d9e7d4] sm:text-base">
-            Built for South African kitchens and gardens. Rows are edible plant parts; columns are chemically meaningful processes. The bitterness monkey is raw celery leaf at 5/10.
+          <p className="animate-rise-delay-2 mt-4 max-w-xl text-sm leading-relaxed text-[#e7f0e4] sm:text-base">
+            Built for South African kitchens and gardens. Rows are edible plant parts; columns are chemically meaningful processes. Every taste axis has a comparative monkey at 5/10.
           </p>
           <div className="animate-rise-delay-2 mt-6 flex flex-wrap gap-2">
-            <Badge className="bg-[var(--lab-citrus)] text-white hover:bg-[var(--lab-citrus)]">
-              Monkey: {MONKEY.plant} {MONKEY.part} = {MONKEY.score}/10 bitter
+            {MONKEYS.slice(0, 3).map((m) => (
+              <Badge
+                key={m.axis}
+                className="border border-white/25 bg-[#c9782a] text-white hover:bg-[#c9782a]"
+              >
+                {m.label}: {m.plant} = 5/10
+              </Badge>
+            ))}
+            <Badge className="border border-white/30 bg-[#244a30] text-white hover:bg-[#244a30]">
+              +{MONKEYS.length - 3} more monkeys
             </Badge>
-            <Badge variant="secondary" className="bg-white/15 text-white">
+            <Badge className="border border-white/30 bg-[#244a30] text-white hover:bg-[#244a30]">
               {ALL_ENTRIES.length} plant-part entries
-            </Badge>
-            <Badge variant="secondary" className="bg-white/15 text-white">
-              Sticky headers · colour scales · tasting notes
             </Badge>
           </div>
         </div>
@@ -104,7 +109,7 @@ export function PlantLab() {
           <div className="max-w-xl">
             <h2 className="font-heading text-2xl font-semibold">How to read the lab</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Raw cells show the sensory baseline (not just “raw”). Process cells show what you experience, why chemically, and a confidence tag. Use <span className="font-semibold text-foreground">Add note</span> on each plant row (always visible in the sticky Plant column, and again on the right) to log your own tasting scores.
+              Raw cells show the sensory baseline. Process cells show what you experience, whether it becomes sweeter / saltier / more bitter (and so on), why chemically, and a confidence tag. Use <span className="font-semibold text-foreground">Add note</span> on each plant row to log your own tasting scores.
             </p>
           </div>
           <div className="w-full max-w-md">
@@ -119,9 +124,17 @@ export function PlantLab() {
             />
           </div>
         </div>
+        <div>
+          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Taste monkeys (each = 5/10 on its axis)
+          </h3>
+          <MonkeyLegend />
+        </div>
         <ColourLegend />
         <ProcessLegend />
-        <p className="text-xs text-muted-foreground">{MONKEY.note}</p>
+        <p className="text-xs text-muted-foreground">
+          All scores are comparative to these monkeys, not laboratory measurements. Taste chips (↑ sweeter, ↓ less bitter, …) describe the direction of change versus that row&apos;s raw baseline.
+        </p>
       </section>
 
       <nav className="sticky top-0 z-20 -mx-4 mt-6 border-y border-border/70 bg-[color-mix(in_oklab,var(--background)_88%,white)] px-4 py-3 backdrop-blur sm:-mx-0 sm:rounded-xl sm:border sm:px-3">

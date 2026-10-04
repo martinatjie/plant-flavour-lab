@@ -286,6 +286,39 @@
   color: var(--muted-foreground);
 }
 
+.lab-hero {
+  background-color: #163224;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 90% 10%, rgba(201, 120, 42, 0.35), transparent 55%),
+    linear-gradient(135deg, #1a3a28 0%, #163224 45%, #0f281c 100%);
+  color: #ffffff;
+  border: 1px solid #0c1f16;
+}
+
+.taste-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+.taste-up {
+  background: #d7f0cf;
+  color: #1d4a28;
+  border-color: #9cc894;
+}
+
+.taste-down {
+  background: #d9e6f7;
+  color: #1e3f66;
+  border-color: #9bb6d8;
+}
+
 .score-chip {
   display: inline-flex;
   align-items: center;
