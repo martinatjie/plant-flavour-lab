@@ -242,11 +242,27 @@
   box-shadow: 4px 0 10px rgba(28, 42, 31, 0.06);
 }
 
+.flavour-table .sticky-col-note {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  min-width: 9.5rem;
+  max-width: 12rem;
+  background: #f3f7ee;
+  box-shadow: -4px 0 10px rgba(28, 42, 31, 0.06);
+}
+
+.flavour-table thead .sticky-col-note {
+  z-index: 4;
+  background: #dfead4;
+}
+
 .flavour-table tbody tr:hover td {
   background: #f0f6e9;
 }
 
-.flavour-table tbody tr:hover .sticky-col {
+.flavour-table tbody tr:hover .sticky-col,
+.flavour-table tbody tr:hover .sticky-col-note {
   background: #eaf2e2;
 }
 
@@ -308,5 +324,10 @@
   }
   .flavour-table .sticky-col-1 {
     min-width: 7rem;
+  }
+  .flavour-table .sticky-col-note {
+    position: sticky;
+    right: 0;
+    min-width: 8rem;
   }
 }

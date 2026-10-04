@@ -105,7 +105,7 @@ export function PlantLab() {
           <div className="max-w-xl">
             <h2 className="font-heading text-2xl font-semibold">How to read the lab</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Raw cells show the sensory baseline (not just “raw”). Process cells show what you experience, why chemically, and a confidence tag. Physical texture is mentioned only when it changes taste chemistry.
+              Raw cells show the sensory baseline (not just “raw”). Process cells show what you experience, why chemically, and a confidence tag. Use <span className="font-semibold text-foreground">Add note</span> on each plant row (always visible in the sticky Plant column, and again on the right) to log your own tasting scores.
             </p>
           </div>
           <div className="w-full max-w-md">

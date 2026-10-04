@@ -112,7 +112,7 @@ export function FlavourTable({
                 {col.short}
               </th>
             ))}
-            <th>Your notes</th>
+            <th className="sticky-col-note">Your notes</th>
           </tr>
         </thead>
         <tbody>
@@ -127,6 +127,13 @@ export function FlavourTable({
                   <div className="mt-1 text-[0.68rem] uppercase tracking-wide text-muted-foreground">
                     SA: {entry.saAvailability}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenNote(entry)}
+                    className="mt-2 rounded border border-[var(--lab-moss)]/40 bg-[var(--secondary)] px-2 py-1 text-[0.68rem] font-semibold text-[var(--lab-moss)] transition hover:bg-[var(--lab-moss)] hover:text-white"
+                  >
+                    {note?.observation ? "Edit note" : "Add note"}
+                  </button>
                 </td>
                 <td className="sticky-col sticky-col-2">
                   <div className="font-medium leading-snug">{entry.part}</div>
@@ -139,7 +146,7 @@ export function FlavourTable({
                     <ProcessCell entry={entry} processKey={col.key} />
                   </td>
                 ))}
-                <td className="min-w-[12rem]">
+                <td className="sticky-col-note">
                   <button
                     type="button"
                     onClick={() => onOpenNote(entry)}
