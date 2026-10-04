@@ -22,6 +22,13 @@ npm run dev
 
 Open [http://localhost:3847](http://localhost:3847).
 
+If client interactivity fails in a restricted environment (search/notes not responding), use the production server instead:
+
+```bash
+npm run build
+npm run start
+```
+
 ## Stack
 
 Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui.
