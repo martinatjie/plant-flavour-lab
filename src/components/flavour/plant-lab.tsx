@@ -11,7 +11,6 @@ import type { PartCategory, PersonalNote, PlantPartEntry } from "@/lib/flavour/t
 import { ColourLegend, ProcessLegend } from "./score-chips";
 import { FlavourTable } from "./flavour-table";
 import { NoteEditor } from "./note-editor";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -112,11 +111,11 @@ export function PlantLab() {
             <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
               Search plants or parts
             </label>
-            <Input
+            <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="e.g. celery, spekboom, zest, aloe…"
-              className="mt-1 bg-background"
+              className="mt-1 flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
         </div>

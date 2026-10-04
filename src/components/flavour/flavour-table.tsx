@@ -129,7 +129,12 @@ export function FlavourTable({
                   </div>
                   <button
                     type="button"
-                    onClick={() => onOpenNote(entry)}
+                    data-testid={`add-note-${entry.id}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      onOpenNote(entry);
+                    }}
                     className="mt-2 rounded border border-[var(--lab-moss)]/40 bg-[var(--secondary)] px-2 py-1 text-[0.68rem] font-semibold text-[var(--lab-moss)] transition hover:bg-[var(--lab-moss)] hover:text-white"
                   >
                     {note?.observation ? "Edit note" : "Add note"}

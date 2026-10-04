@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { createPortal } from "react-dom";
-import { FLAVOUR_AXES } from "@/lib/flavour/constants";
 import type { FlavourScores, PersonalNote, PlantPartEntry } from "@/lib/flavour/types";
+import { FLAVOUR_AXES } from "@/lib/flavour/constants";
 
 export function NoteEditor({
   entry,
@@ -17,13 +16,8 @@ export function NoteEditor({
   onClose: () => void;
 }) {
   const titleId = useId();
-  const [mounted, setMounted] = useState(false);
   const [observation, setObservation] = useState("");
   const [scores, setScores] = useState<Partial<FlavourScores>>({});
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (!entry) return;
@@ -45,20 +39,41 @@ export function NoteEditor({
     };
   }, [entry, onClose]);
 
-  if (!mounted || !entry) return null;
+  if (!entry) return null;
 
-  return createPortal(
+  return (
     <div
-      className="fixed inset-0 z-[200] flex items-end justify-center bg-black/45 p-3 sm:items-center"
-      onClick={onClose}
-      role="presentation"
+      data-testid="note-editor-overlay"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9999,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 16,
+        background: "rgba(20, 28, 22, 0.55)",
+      }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="animate-rise w-full max-w-lg rounded-xl border border-border bg-card p-4 shadow-xl sm:p-5"
-        onClick={(event) => event.stopPropagation()}
+        data-testid="note-editor-dialog"
+        style={{
+          width: "100%",
+          maxWidth: 512,
+          borderRadius: 12,
+          border: "1px solid #c7d4bb",
+          background: "#f7faf3",
+          color: "#1c2a1f",
+          padding: 20,
+          boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+        }}
+        onMouseDown={(event) => event.stopPropagation()}
       >
         <h3 id={titleId} className="font-heading text-xl font-semibold">
           Your tasting — {entry.plant} ({entry.part})
@@ -122,7 +137,6 @@ export function NoteEditor({
           </button>
         </div>
       </div>
-    </div>,
-    document.body,
+    </div>
   );
 }

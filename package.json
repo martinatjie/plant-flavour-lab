@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack --port 3847",
-    "build": "next build --turbopack",
+    "dev": "next dev --webpack --port 3847",
+    "build": "next build --webpack",
     "start": "next start --port 3847",
     "lint": "eslint"
   },
@@ -27,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
+    "puppeteer-core": "^24.15.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
