@@ -87,7 +87,8 @@ export function NoteEditor({
           <textarea
             className="mt-1 min-h-28 w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
             value={observation}
-            onChange={(e) => setObservation(e.target.value)}
+            maxLength={2000}
+            onChange={(e) => setObservation(e.target.value.slice(0, 2000))}
             placeholder="What did you taste after crushing / roasting / steeping…?"
             autoFocus
           />

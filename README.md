@@ -31,4 +31,11 @@ npm run start
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui.
+Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui primitives.
+
+## Security notes
+
+- No auth, APIs, or secrets — tasting notes stay in browser `localStorage` only.
+- Notes are length-limited and schema-validated before save/load.
+- Production responses set CSP, `X-Frame-Options`, `nosniff`, and related headers.
+- Keep dependencies updated (`npm audit`); the `shadcn` CLI is not a runtime dependency.

@@ -13,8 +13,11 @@ import { FlavourTable } from "./flavour-table";
 import { NoteEditor } from "./note-editor";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-
-const NOTES_KEY = "plant-flavour-lab-notes-v1";
+import {
+  loadNotesFromStorage,
+  sanitizeNoteInput,
+  saveNotesToStorage,
+} from "@/lib/notes-storage";
 
 export function PlantLab() {
   const [query, setQuery] = useState("");
@@ -25,17 +28,12 @@ export function PlantLab() {
 
   useEffect(() => {
     setMounted(true);
-    try {
-      const raw = localStorage.getItem(NOTES_KEY);
-      if (raw) setNotes(JSON.parse(raw) as Record<string, PersonalNote>);
-    } catch {
-      // ignore corrupt storage
-    }
+    setNotes(loadNotesFromStorage());
   }, []);
 
   useEffect(() => {
     if (!mounted) return;
-    localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+    saveNotesToStorage(notes);
   }, [notes, mounted]);
 
   const filtered = useMemo(() => {
@@ -218,11 +216,12 @@ export function PlantLab() {
         note={editing ? notes[editing.id] : undefined}
         onClose={() => setEditing(null)}
         onSave={(entryId, data) => {
+          const clean = sanitizeNoteInput(entryId, data);
           setNotes((prev) => ({
             ...prev,
             [entryId]: {
               entryId,
-              ...data,
+              ...clean,
               updatedAt: new Date().toISOString(),
             },
           }));
